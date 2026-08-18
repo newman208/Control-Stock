@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd"
+         version="5.0">
+ 
+    <display-name>ControlStock</display-name>
+    <welcome-file-list>
+        <welcome-file>login.jsp</welcome-file>
+    </welcome-file-list>
+ 
+    <!-- Servlet: Login -->
+    <servlet>
+        <servlet-name>LoginServlet</servlet-name>
+        <servlet-class>com.controlstock.servlet.LoginServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LoginServlet</servlet-name>
+        <url-pattern>/login</url-pattern>
+    </servlet-mapping>
+ 
+    <!-- Servlet: Productos -->
+    <servlet>
+        <servlet-name>ProductoServlet</servlet-name>
+        <servlet-class>com.controlstock.servlet.ProductoServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ProductoServlet</servlet-name>
+        <url-pattern>/productos</url-pattern>
+    </servlet-mapping>
+ 
+    <!-- Servlet: Clientes -->
+    <servlet>
+        <servlet-name>ClienteServlet</servlet-name>
+        <servlet-class>com.controlstock.servlet.ClienteServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ClienteServlet</servlet-name>
+        <url-pattern>/clientes</url-pattern>
+    </servlet-mapping>
+ 
+    <!-- Servlet: Ventas -->
+    <servlet>
+        <servlet-name>VentaServlet</servlet-name>
+        <servlet-class>com.controlstock.servlet.VentaServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>VentaServlet</servlet-name>
+        <url-pattern>/ventas</url-pattern>
+    </servlet-mapping>
+ 
+    <!-- Servlet: Dashboard -->
+    <servlet>
+        <servlet-name>DashboardServlet</servlet-name>
+        <servlet-class>com.controlstock.servlet.DashboardServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>DashboardServlet</servlet-name>
+        <url-pattern>/dashboard</url-pattern>
+    </servlet-mapping>
+ 
+    <!-- Los servlets del API REST (/api/productos, /api/clientes, /api/ventas) -->
+    <!-- se registran con la anotación @WebServlet en cada clase, dentro del paquete com.controlstock.api -->
+    <!-- No requieren entradas aquí. -->
+ 
+    <!-- Sesión expirada -> login -->
+    <error-page>
+        <error-code>403</error-code>
+        <location>/login.jsp</location>
+    </error-page>
+ 
+</web-app>
+ 
